@@ -24,6 +24,10 @@ PRODUCT_SYSTEM_NAME := sweet_global2
 
 PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 
+# The Google APKs in system_ext need their permissions on the same partition.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/permissions/privapp-permissions-sweet2-google.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-sweet2-google.xml
+
 PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildDesc="sweet_global2-user 13 TKQ1.221114.001 V816.0.13.0.THGMIXM release-keys" \
     BuildFingerprint=Redmi/sweet_global2/sweet:13/TKQ1.221114.001/V816.0.13.0.THGMIXM:user/release-keys \
