@@ -48,9 +48,7 @@ VENDOR_SECURITY_PATCH := 2024-12-01
 GAPPS_ARCH := arm64
 
 # Build broken rules
-ifneq ($(TARGET_PRODUCT),lineage_sweet2)
 BUILD_BROKEN_MISSING_REQUIRED_MODULES := true
-endif
 BUILD_BROKEN_DUP_RULES := true
 
 # Inherit from proprietary files
