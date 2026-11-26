@@ -4,8 +4,6 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-WITH_GMS := false
-
 # Product overlays take precedence over the inherited common product overlay.
 PRODUCT_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay-product
 
@@ -26,8 +24,6 @@ PRODUCT_MODEL := Redmi Note 12 Pro 4G
 PRODUCT_NAME := lineage_sweet2
 PRODUCT_SYSTEM_DEVICE := sweet2
 PRODUCT_SYSTEM_NAME := sweet_global2
-
-PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 
 # Check the built kernel against the shipping FCM in OTA validation.
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := true
