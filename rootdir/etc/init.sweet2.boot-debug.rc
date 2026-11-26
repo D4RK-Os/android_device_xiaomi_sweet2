@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: Apache-2.0
+
+on early-boot && property:ro.debuggable=1
+    # Override userdata before the platform selects its boot USB composition.
+    setprop persist.sys.usb.config adb
+    # Keep init up across zygote crashes so logs can be written and collected.
+    setprop init.svc_debug.no_fatal.zygote 1
+
+on load_persist_props_action && property:ro.debuggable=1
+    setprop logd.logpersistd.size 8
+    setprop logd.logpersistd logcatd

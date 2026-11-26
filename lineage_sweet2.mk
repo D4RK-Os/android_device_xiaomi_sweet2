@@ -28,6 +28,17 @@ PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/permissions/privapp-permissions-sweet2-google.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-sweet2-google.xml
 
+# Opt in to authenticated early-boot ADB with the test host's public key.
+ifeq ($(TARGET_BUILD_VARIANT),userdebug)
+ifneq ($(strip $(D4RK_SWEET2_ADB_KEY)),)
+PRODUCT_ADB_KEYS := $(strip $(D4RK_SWEET2_ADB_KEY))
+PRODUCT_SYSTEM_PROPERTIES += ro.adb.secure=1
+PRODUCT_PACKAGES_DEBUG += logpersist.start
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/rootdir/etc/init.sweet2.boot-debug.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/init.sweet2.boot-debug.rc
+endif
+endif
+
 PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildDesc="sweet_global2-user 13 TKQ1.221114.001 V816.0.13.0.THGMIXM release-keys" \
     BuildFingerprint=Redmi/sweet_global2/sweet:13/TKQ1.221114.001/V816.0.13.0.THGMIXM:user/release-keys \
