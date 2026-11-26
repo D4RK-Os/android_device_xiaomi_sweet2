@@ -72,8 +72,10 @@ PRODUCT_PACKAGES += \
     android.hardware.sensors@1.0-service
 
 # Soong namespaces
+# Export the pn8x HAL's shared eSE dependency to Make for vendor image packaging.
 PRODUCT_SOONG_NAMESPACES += \
-    $(LOCAL_PATH)
+    $(LOCAL_PATH) \
+    vendor/nxp/secure_element
 
 # System properties
 PRODUCT_COPY_FILES += \
