@@ -54,3 +54,6 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
     dalvik.vm.dex2oat-threads=4 \
     dalvik.vm.boot-dex2oat-threads=4 \
     ro.hw_timeout_multiplier=2
+
+# D4RK OS crash-fix integration
+include packages/apps/ConfigCenter/product/d4rk_crash_fixes.mk
