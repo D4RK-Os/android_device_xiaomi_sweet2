@@ -30,6 +30,9 @@ PRODUCT_SYSTEM_NAME := sweet_global2
 
 PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 
+# Check the built kernel against the shipping FCM in OTA validation.
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := true
+
 # The Google APKs in system_ext need their permissions on the same partition.
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/permissions/privapp-permissions-sweet2-google.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-sweet2-google.xml
