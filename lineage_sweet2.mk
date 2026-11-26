@@ -4,11 +4,10 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+WITH_GMS := false
+
 # Product overlays take precedence over the inherited common product overlay.
 PRODUCT_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay-product
-ifneq ($(WITH_GMS),true)
-PRODUCT_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay-vanilla
-endif
 
 # Inherit from those products. Most specific first.
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
@@ -32,10 +31,6 @@ PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 
 # Check the built kernel against the shipping FCM in OTA validation.
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := true
-
-# The Google APKs in system_ext need their permissions on the same partition.
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/permissions/privapp-permissions-sweet2-google.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-sweet2-google.xml
 
 # Opt in to authenticated early-boot ADB with the test host's public key.
 ifeq ($(TARGET_BUILD_VARIANT),userdebug)
