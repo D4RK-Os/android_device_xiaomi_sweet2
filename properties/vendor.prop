@@ -52,4 +52,3 @@ ro.product.property_source_order=odm,vendor,product,system_ext,system
 
 # ADB Debugging
 ro.adb.secure=1
-persist.sys.usb.config=mtp,adb
