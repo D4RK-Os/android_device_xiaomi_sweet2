@@ -1,2 +1,5 @@
+# Audio calibration
+/dev/msm_audio_cal                                                   u:object_r:audio_device:s0
+
 # IR
 /dev/ir_spi                                                          u:object_r:vendor_ir_device:s0
